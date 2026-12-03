@@ -29,7 +29,7 @@ func main() {
 func newHandler(log *slog.Logger) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", healthz)
-	mux.HandleFunc("POST /webhook", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("POST /github/webhook", func(w http.ResponseWriter, r *http.Request) {
 		webhook(log, w, r)
 	})
 	return mux

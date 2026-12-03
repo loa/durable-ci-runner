@@ -42,7 +42,7 @@ func TestWebhookLogsDelivery(t *testing.T) {
 	var buf bytes.Buffer
 	h := newHandler(slog.New(slog.NewJSONHandler(&buf, nil)))
 	payload := `{"zen":"keep it logically awesome"}`
-	req := httptest.NewRequest(http.MethodPost, "/webhook", strings.NewReader(payload))
+	req := httptest.NewRequest(http.MethodPost, "/github/webhook", strings.NewReader(payload))
 	req.Header.Set("X-GitHub-Event", "ping")
 	req.Header.Set("X-GitHub-Delivery", "deliv-1")
 	req.Header.Set("X-Hub-Signature-256", "sha256=abc")
@@ -74,7 +74,7 @@ func TestWebhookLogsDelivery(t *testing.T) {
 func TestWebhookAcceptsUnsigned(t *testing.T) {
 	var buf bytes.Buffer
 	h := newHandler(slog.New(slog.NewJSONHandler(&buf, nil)))
-	req := httptest.NewRequest(http.MethodPost, "/webhook", strings.NewReader(`{}`))
+	req := httptest.NewRequest(http.MethodPost, "/github/webhook", strings.NewReader(`{}`))
 	req.Header.Set("X-GitHub-Event", "push")
 	req.Header.Set("X-GitHub-Delivery", "deliv-2")
 
@@ -94,7 +94,7 @@ func TestWebhookAcceptsUnsigned(t *testing.T) {
 
 func TestWebhookMethodNotAllowed(t *testing.T) {
 	h := newHandler(discardLogger())
-	req := httptest.NewRequest(http.MethodGet, "/webhook", nil)
+	req := httptest.NewRequest(http.MethodGet, "/github/webhook", nil)
 	rr := httptest.NewRecorder()
 	h.ServeHTTP(rr, req)
 	if rr.Code != http.StatusMethodNotAllowed {
