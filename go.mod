@@ -1,3 +1,3 @@
-module github.com/loa/persistent-ci-runner
+module github.com/loa/durable-ci-runner
 
 go 1.22
