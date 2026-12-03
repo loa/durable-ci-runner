@@ -13,7 +13,7 @@ FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=build /out/webhook /webhook
 USER nonroot:nonroot
 EXPOSE 8080
-LABEL org.opencontainers.image.source="https://github.com/loa/persistent-ci-runner" \
+LABEL org.opencontainers.image.source="https://github.com/loa/durable-ci-runner" \
       org.opencontainers.image.description="GitHub webhook receiver that logs deliveries" \
       org.opencontainers.image.licenses="Apache-2.0"
 ENTRYPOINT ["/webhook"]

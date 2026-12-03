@@ -27,5 +27,5 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            ghcr.io/loa/persistent-ci-runner:latest
-            ghcr.io/loa/persistent-ci-runner:${{ github.sha }}
+            ghcr.io/loa/durable-ci-runner:latest
+            ghcr.io/loa/durable-ci-runner:${{ github.sha }}

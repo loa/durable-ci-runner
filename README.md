@@ -1,4 +1,4 @@
-# persistent-ci-runner
+# durable-ci-runner
 
 Small HTTP service that accepts GitHub webhooks and writes one structured log line per delivery to stdout.
 
@@ -33,7 +33,7 @@ Build and publish `linux/amd64` and `linux/arm64` to GHCR:
 ```bash
 docker buildx build \
   --platform linux/amd64,linux/arm64 \
-  -t ghcr.io/loa/persistent-ci-runner:latest \
+  -t ghcr.io/loa/durable-ci-runner:latest \
   --push \
   .
 ```
@@ -51,7 +51,7 @@ To build both platforms without pushing, omit `--push`. A single platform can be
 
 ```bash
 docker buildx bake --set webhook.platform=linux/amd64 --load
-docker run --rm -p 8080:8080 ghcr.io/loa/persistent-ci-runner:latest
+docker run --rm -p 8080:8080 ghcr.io/loa/durable-ci-runner:latest
 ```
 
-`.github/workflows/image.yml` uses [docker/build-push-action](https://github.com/docker/build-push-action) to build and push `linux/amd64` and `linux/arm64` to `ghcr.io/loa/persistent-ci-runner` on pushes to `main`, tagging `latest` and the commit SHA. `docker-bake.hcl` remains the local buildx bake definition.
+`.github/workflows/image.yml` uses [docker/build-push-action](https://github.com/docker/build-push-action) to build and push `linux/amd64` and `linux/arm64` to `ghcr.io/loa/durable-ci-runner` on pushes to `main`, tagging `latest` and the commit SHA. `docker-bake.hcl` remains the local buildx bake definition.

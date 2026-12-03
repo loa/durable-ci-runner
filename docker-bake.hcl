@@ -1,5 +1,5 @@
 variable "IMAGE" {
-  default = "ghcr.io/loa/persistent-ci-runner"
+  default = "ghcr.io/loa/durable-ci-runner"
 }
 
 variable "TAG" {
